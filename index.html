@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0d0f12;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+
+        /* --- STAGE CONTAINER MANAGEMENT --- */
+        .stage {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        #start-stage {
+            background: radial-gradient(circle, #1a1f29 0%, #0d0f12 100%);
+            text-align: center;
+        }
+        .game-title {
+            font-size: 2.5rem;
+            color: #ff9ebb;
+            text-shadow: 0 0 15px rgba(255,158,187,0.4);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: titlePulse 2s infinite ease-in-out;
+        }
+        .game-subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); text-shadow: 0 0 25px rgba(255,158,187,0.6); }
+        }
+
+        /* Tombol Desain Game */
+        .game-btn {
+            background: #ff9ebb;
+            color: #0d0f12;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 158, 187, 0.4);
+            transition: all 0.3s ease;
+        }
+        .game-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 158, 187, 0.7);
+            background: #fff;
+        }
+
+        /* --- STAGE 1: GAMEPLAY --- */
+        #game-stage {
+            background: radial-gradient(circle, #161a22 0%, #0d0f12 100%);
+            justify-content: space-between;
+        }
+        .game-instruction { text-align: center; margin-top: 30px; z-index: 5; }
+        .game-instruction h1 { font-size: 2rem; color: #ff9ebb; }
+        .game-instruction p { color: #888; margin-top: 8px; font-size: 1rem; }
+        
+        .score-board {
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            margin-bottom: 40px;
+            z-index: 5;
+        }
+        .flower-target {
+            position: absolute;
+            font-size: 2.8rem;
+            cursor: pointer;
+            user-select: none;
+            animation: floatAnimation 2.5s infinite ease-in-out;
+            transition: transform 0.1s ease;
+        }
+        .flower-target:hover { transform: scale(1.2); }
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* --- STAGE 2: ANIMASI BUKET ASLI --- */
+        #bouquet-stage { background: #0d0f12; }
+        .bouquet-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 158, 187, 0.3);
+            animation: bouquetPop 1.5s ease-out forwards;
+            margin-bottom: 35px;
+        }
+        @keyframes bouquetPop {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.05) rotate(5deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        /* --- STAGE 3: SURAT RAPI --- */
+        #letter-stage { 
+            background: #090a0f; 
+            overflow-y: auto;
+        }
+        .letter-box {
+            background: #14171f;
+            border: 1px solid rgba(255, 158, 187, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+            padding: 45px;
+            border-radius: 12px;
+            margin: auto;
+        }
+        .letter-box h2 {
+            color: #ff9ebb;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 1px dashed rgba(255, 158, 187, 0.2);
+            padding-bottom: 15px;
+        }
+        .letter-content {
+            color: #ceced6;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            text-align: left;
+            white-space: pre-line;
+            margin-bottom: 30px;
+        }
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #ff9ebb;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-stage" class="stage active">
+        <h1 class="game-title">Flower Mini Games</h1>
+        <p class="game-subtitle">I Made This Game To Make You Happy At Your Birthday</p>
+        <button class="game-btn" onclick="startGame()">Start!</button>
+    </div>
+
+    <div id="game-stage" class="stage">
+        <div class="game-instruction">
+            <h1>TANGKAP BUNGANYA!</h1>
+            <p>Klik bunga yang muncul untuk mendapatkan hadiah!</p>
+        </div>
+        <div class="score-board">
+            Bunga Terkumpul: <span id="score">0</span> / 7
+        </div>
+    </div>
+
+    <div id="bouquet-stage" class="stage">
+        <img class="bouquet-img" src="_artificialbatam__wisudabatam__bungamejabatam_-removebg-preview.png" alt="Buket Bunga">
+        <button class="game-btn" onclick="goToLetter()">Open This Message After You Have Caught All Flowers</button>
+    </div>
+
+    <div id="letter-stage" class="stage">
+        <div class="letter-box">
+            <h2>Happy Birthday!</h2>
+            <div class="letter-content">
+                Hi Owy, Hope That You Like This Little Gift I Made For You.
+
+                Gw bener bener stuck mau ngasih lau gift naon jir, kepikiran bikin beginian hehe
+
+                Gw cuma bisa ngasih ini dan cuma bisa ngasih selamat dan doa. Semoga lo sehat selalu dan panjang umur ya tua wkwk.
+
+                Semoga lau suka sama gift sederhana ini, dan semoga kita bisa selalu jadi best siblings ever. 
+
+                Sekali lagi, Happy Birthday Owy! Semoga semua doa dan harapan lo tercapai.
+
+            </div>
+            <div class="signature">
+                — Dari Jazziel
+            </div>
+        </div>
+    </div>
+    <audio id="bgm" src="Download.mp4" loop></audio>
+    <script>
+        let score = 0;
+        const targetScore = 7;
+        const startStage = document.getElementById('start-stage');
+        const gameStage = document.getElementById('game-stage');
+        const bouquetStage = document.getElementById('bouquet-stage');
+        const letterStage = document.getElementById('letter-stage');
+        const scoreDisplay = document.getElementById('score');
+        const flowers = ['🌸', '🌹', '🌻', '🌺', '🌷', '💐'];
+
+        // FUNGSI 1: MEMULAI GAME DARI TOMBOL START
+        function startGame() {
+            startStage.classList.remove('active');
+            gameStage.classList.add('active');
+            
+            // Bunga baru mulai diproduksi/muncul setelah stage game aktif
+            createFlower();
+        }
+
+        // FUNGSI 2: LOGIKA LOGISTIK KEMUNCULAN BUNGA ACAK
+        function createFlower() {
+            const oldFlower = document.querySelector('.flower-target');
+            if (oldFlower) oldFlower.remove();
+            if (score >= targetScore) return;
+
+            const flower = document.createElement('div');
+            flower.className = 'flower-target';
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+
+            const posX = Math.random() * (window.innerWidth - 100) + 10;
+            const posY = Math.random() * (window.innerHeight - 300) + 150;
+            
+            flower.style.left = posX + 'px';
+            flower.style.top = posY + 'px';
+
+            flower.addEventListener('click', () => {
+                score++;
+                scoreDisplay.innerText = score;
+                
+                if (score >= targetScore) {
+                    showBouquet();
+                } else {
+                    createFlower();
+                }
+            });
+            gameStage.appendChild(flower);
+        }
+
+        // FUNGSI 3: MEMUNCULKAN BUKET BUNGA
+        function showBouquet() {
+            const oldFlower = document.querySelector('.flower-target');
+            if (oldFlower) oldFlower.remove();
+
+            gameStage.classList.remove('active');
+            bouquetStage.classList.add('active');
+        }
+
+        // FUNGSI: MEMULAI GAME DARI TOMBOL START
+function startGame() {
+    startStage.classList.remove('active');
+    gameStage.classList.add('active');
+    
+    // Tambahkan baris ini untuk memutar lagu saat tombol start diklik
+    const musik = document.getElementById('bgm');
+    musik.volume = 0.8; // Mengatur volume agar tidak kekencangan (0.0 sampai 1.0)
+    musik.play();
+    
+    // Bunga baru mulai diproduksi
+    createFlower();
+}
+        // FUNGSI 4: MEMBUKA SURAT UTAMA
+        function goToLetter() {
+            bouquetStage.classList.remove('active');
+            letterStage.classList.add('active');
+        }
+    </script>
+</body>
+</html>
